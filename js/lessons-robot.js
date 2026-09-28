@@ -53,7 +53,7 @@
 
     { id: "3-1", unit: 3, title: "What is Pseudocode?", blurb: "Plans written in plain words.", mode: "pseudo-translate",
       story: `<p><b>Pseudocode</b> (say “SOO-doh-code”) is a plan written in everyday words — no strict spelling rules. Programmers write pseudocode first so they know what they're building, then translate it into real code.</p>`,
-      goal: "Translate the pseudocode plan into Python.", hint: "REPEAT 3 TIMES → for i in range(3): … The indented lines go inside the loop.", vocab: ["pseudocode", "plan"],
+      goal: "Collect gems: collect()", hint: "REPEAT 3 TIMES → for i in range(3): … The indented lines go inside the loop.", vocab: ["pseudocode", "plan"],
       pseudo: "REPEAT 3 TIMES:\n    walk forward\n    pick up the gem\nWalk forward to the flag",
       map: ["#######", "#S***G#", "#######"], dir: 1, starter: "", require: [{ re: /for /, label: "Use a for loop" }] },
     { id: "3-2", unit: 3, title: "Plan First, Then Code", blurb: "Write your own pseudocode.", mode: "text", planFirst: true,
