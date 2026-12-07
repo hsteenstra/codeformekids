@@ -1,0 +1,61 @@
+/* Front page: an arcade title screen in Code For ME colors */
+.home { --night: #385669; --cream: #f7f9fb; --peach: #f6c453; --sage: #f6c453; --sage-edge: #d9a520; background: var(--night); color: var(--cream); }
+.home .site-header { background: var(--night); border-bottom: 0; backdrop-filter: none; }
+.home .logo, .home .site-nav a { color: var(--cream); }
+.home .logo-mark { background: #7497af; }
+.home .logo-kids { background: var(--peach); color: #1f2d3a; }
+.home .site-nav a.active { box-shadow: 0 3px 0 var(--peach); }
+.home .chip-btn { background: var(--cream); border-color: var(--cream); }
+.home .chip-btn canvas { background: #e7eef3; }
+
+.quest { position: relative; overflow: hidden; text-align: center; padding: 12px 20px 56px; background: linear-gradient(var(--night), #4f7191 55%, #7497af); }
+.quest > * { position: relative; z-index: 1; }
+.quest h1 { font: 400 clamp(2.4rem, 6.4vw, 4.6rem)/1.08 'Bungee', var(--font-display); margin: 0; text-shadow: 0 5px 0 rgba(31,45,58,.45); }
+.quest h1 span { color: var(--peach); }
+.quest canvas { display: block; background: radial-gradient(circle closest-side, #e7eef3 0 98%, transparent 100%); margin: 8px auto 18px; width: clamp(240px, 40vh, 360px); aspect-ratio: 1; animation: bob 3.6s ease-in-out infinite; }
+@keyframes bob { 50% { translate: 0 -10px; } }
+.quest .under { justify-content: center; }
+.quest .under a { color: var(--cream); text-decoration: underline; }
+.quest > .floor { position: absolute; z-index: 0; left: -50%; right: -50%; bottom: -36px; height: 220px; transform: perspective(260px) rotateX(55deg); background: linear-gradient(90deg, rgba(244,234,220,.2) 2px, transparent 2px) 0 0 / 70px 100%, linear-gradient(rgba(244,234,220,.2) 2px, transparent 2px) 0 0 / 100% 40px; }
+
+.home .btn.start { font: 400 1.4rem 'Bungee', var(--font-display); background: var(--sage); color: #1f2d3a; box-shadow: 0 6px 0 var(--sage-edge); border-radius: 14px; }
+
+.home section.block { background: var(--night); }
+.home section.alt { background: #4f7191; border: 0; }
+.home .section-sub, .home .teachers { color: #d3e0e8; }
+.home .teachers a { color: var(--peach); }
+.home .demo, .home .go-card { background: #e7eef3; border-color: #e7eef3; color: var(--text); box-shadow: none; }
+.home .track > span { background: #d3e0e8; border-color: #e7eef3; }
+.home .track > .goal-tile { background: #ddf3ea; }
+.home .btn-run { background: #2f9673; box-shadow: 0 5px 0 #22705a; }
+.home .demo-code .blk.motion { --c: #4f7191; }
+.home .demo-code .blk.now { outline-color: #f6c453; }
+.home .demo-code pre { background: var(--night); }
+.home .demo-code pre span.now { background: var(--peach); }
+.home .go-card:hover { border-color: var(--peach); }
+.home .go-card p { color: #5b6c80; }
+.home .go-card .go { background: #4f7191; }
+.home .go-card:nth-child(1) .num { background: #4f7191 !important; }
+.home .go-card:nth-child(2) .num { background: #2f9673 !important; }
+.home .go-card:nth-child(3) .num { background: #cf5f3e !important; }
+.home .site-footer { border-color: #7497af; color: #d3e0e8; }
+.home .site-footer a { color: var(--peach); }
+html:has(.home) { background: #385669; }
+@media (prefers-reduced-motion: reduce) { .quest canvas { animation: none; } }
+
+/* Learn page: same title screen, shorter, with lesson levels underneath */
+.quest--short { padding-top: 24px; padding-bottom: 44px; }
+.quest--short h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+.quest--short p { font-size: 1.15rem; margin: 14px 0 22px; color: var(--cream); }
+.journey-progress { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 28px; }
+.journey-progress .progress-bar { flex: 1; max-width: 360px; background: rgba(31,45,58,.45); }
+.journey-progress .progress-bar > i { background: var(--sun); }
+.levels { padding-top: 40px; padding-bottom: 32px; }
+.levels .unit-head p { color: #d3e0e8; }
+.levels .lesson-card { background: #e7eef3; border: 3px solid #e7eef3; box-shadow: 0 5px 0 rgba(31,45,58,.4); }
+.levels .lesson-card:hover { border-color: var(--sun); }
+.levels .lesson-card p { color: #5b6c80; }
+.levels .lesson-card .n { color: #4f7191; }
+.levels .lesson-card.done { background: #ddf3ea; border-color: #62c3a0; }
+.levels .lesson-card.up-next { border-color: var(--sun); box-shadow: 0 0 0 3px var(--sun), 0 8px 0 rgba(31,45,58,.4); }
+.levels .here { display: inline-block; margin-top: 10px; background: var(--sun); color: #1f2d3a; border-radius: 999px; padding: 2px 12px; font: 600 .9rem var(--font-display); }
