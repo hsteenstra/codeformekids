@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Code For ME Kids — Learn real code by building robots & games</title>
+<meta name="description" content="Start with blocks, graduate to real Python. Build robots, learn pseudocode, and make your own games. Free from CodeForMe." />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/kids.css" />
+<link rel="stylesheet" href="css/home.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%237497af%22/><text x=%2250%22 y=%2266%22 font-size=%2252%22 font-family=%22monospace%22 fill=%22white%22 text-anchor=%22middle%22>&lt;/&gt;</text></svg>" />
+</head>
+<body data-page="home" class="home">
+<header id="site-header"></header>
+
+<section class="quest">
+  <h1>Code For ME<br><span>Kids</span></h1>
+  <canvas id="hero-canvas" width="440" height="440" role="img" aria-label="Your robot"></canvas>
+  <a class="btn btn-big start next" id="start-btn" href="lesson.html?id=1-1">Press Start</a>
+  <p class="under"><a href="#try">Try it first</a><a href="lesson.html?id=1-1" id="from-one" hidden>New student? Go to Lesson 1</a></p>
+  <div class="floor" aria-hidden="true"></div>
+</section>
+
+<section class="block" id="try">
+  <div class="container">
+    <h2 class="section-title">Try it!</h2>
+    <p class="section-sub">Press the green button and watch the robot follow the blocks.</p>
+    <div class="demo">
+      <div class="track" id="track">
+        <span></span><span></span><span></span>
+        <span class="goal-tile"><svg viewBox="0 0 40 40" aria-label="Flag"><path d="M13 34V6" stroke="#5b6b7b" stroke-width="3" stroke-linecap="round"/><path d="M14 7l18 7-18 7z" fill="#ef8a6b"/></svg></span>
+        <canvas id="walker" width="200" height="200" aria-hidden="true"></canvas>
+      </div>
+      <div class="demo-code">
+        <div><h3>Blocks</h3><div class="blk motion">move forward</div><div class="blk motion">move forward</div><div class="blk motion">move forward</div></div>
+        <div><h3>Python</h3><pre><span>move()</span><span>move()</span><span>move()</span></pre></div>
+      </div>
+      <button class="btn btn-run btn-big next" id="demo-run">Run</button>
+      <div id="demo-done" aria-live="polite" hidden><b>You did it! You just ran code.</b><a class="btn btn-big start next" id="demo-next" href="lesson.html?id=1-1">Start Lesson 1</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="container">
+    <h2 class="section-title">What do I do?</h2>
+    <p class="section-sub">Go in order: 1, 2, 3.</p>
+    <div class="cards">
+      <button class="card go-card" id="card-robot"><span class="num" style="background:#5b8def">1</span><h3>Make your robot</h3><p>Pick a color, eyes and a name.</p><span class="go">Make it</span></button>
+      <a class="card go-card" id="card-lesson" href="lesson.html?id=1-1"><span class="num" style="background:#3fb58a">2</span><h3>Do the lessons</h3><p>One small puzzle at a time.</p><span class="go">Start</span></a>
+      <a class="card go-card" href="playground.html"><span class="num" style="background:#e8735a">3</span><h3>Make your own</h3><p>Build mazes and games.</p><span class="go">Play</span></a>
+    </div>
+    <p class="teachers"><b>Teachers:</b> no logins or installs. Progress saves on each computer. <a href="learn.html">See all 19 lessons</a></p>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="js/common.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/lessons-robot.js"></script>
+<script src="js/lessons-game.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  // Big robot
+  const g = $("hero-canvas").getContext("2d");
+  const name = () => { g.clearRect(0, 0, 440, 440); CFM.drawRobot(g, 220, 228, 360, 2); };
+
+  // Little example
+  const walker = $("walker"), w = walker.getContext("2d");
+  const blocks = document.querySelectorAll(".demo-code .blk"), lines = document.querySelectorAll(".demo-code pre span");
+  const paint = () => { w.clearRect(0, 0, 200, 200); CFM.drawRobot(w, 100, 100, 190, 1); };
+  const place = (step) => (walker.style.left = step * 25 + "%");
+  const light = (i) => [blocks, lines].forEach((list) => list.forEach((el, n) => el.classList.toggle("now", n === i)));
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  $("demo-run").onclick = async () => {
+    const run = $("demo-run");
+    run.disabled = true; run.classList.remove("next"); $("demo-done").hidden = true;
+    place(0); await wait(400);
+    for (let i = 0; i < 3; i++) { light(i); place(i + 1); await wait(800); }
+    light(-1); run.disabled = false; run.textContent = "Run again"; $("demo-done").hidden = false;
+  };
+
+  // Send returning students to the next lesson they have not finished
+  const done = CFM.getProgress(), upNext = CFM.LESSONS.find((l) => !done[l.id]);
+  if (CFM.LESSONS.some((l) => done[l.id])) {
+    const href = upNext ? "lesson.html?id=" + upNext.id : "playground.html";
+    const label = upNext ? "Keep going: " + upNext.title : "Open the Playground";
+    ["start-btn", "demo-next"].forEach((id) => { $(id).href = href; $(id).textContent = label; });
+    $("card-lesson").href = href;
+    $("from-one").hidden = false;
+  }
+
+  name(); paint();
+  window.addEventListener("cfm-robot-changed", () => { name(); paint(); });
+  $("card-robot").onclick = CFM.openRobotBuilder;
+</script>
+</body>
+</html>
