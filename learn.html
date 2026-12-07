@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Learn — Code For ME Kids</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/kids.css" />
+<link rel="stylesheet" href="css/home.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%237497af%22/><text x=%2250%22 y=%2266%22 font-size=%2252%22 font-family=%22monospace%22 fill=%22white%22 text-anchor=%22middle%22>&lt;/&gt;</text></svg>" />
+</head>
+<body data-page="learn" class="home">
+<header id="site-header"></header>
+
+<section class="quest quest--short">
+  <h1>Your Coding<br><span>Journey</span></h1>
+  <p>Do the lessons in order. Start with blocks, finish with your own game.</p>
+  <a class="btn btn-big start next" id="go-btn" href="lesson.html?id=1-1">Start Lesson 1</a>
+  <div class="journey-progress"><div class="progress-bar"><i id="pbar" style="width:0"></i></div><b id="ptext"></b></div>
+  <div class="floor" aria-hidden="true"></div>
+</section>
+
+<main class="container levels" id="units"></main>
+
+<div id="site-footer"></div>
+<script src="js/common.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/lessons-robot.js"></script>
+<script src="js/lessons-game.js"></script>
+<script>
+  const prog = CFM.getProgress(), upNext = CFM.LESSONS.find((l) => !prog[l.id]);
+  const done = CFM.LESSONS.filter((l) => prog[l.id]).length;
+  const COLORS = ["#4f7191", "#2f9673", "#6c5bb3", "#cf5f3e", "#385669"];
+
+  const card = (l) => {
+    const state = prog[l.id] ? "done" : upNext && l.id === upNext.id ? "up-next" : "";
+    return `<a class="lesson-card ${state}" href="lesson.html?id=${l.id}"><span class="n">${l.id}</span><h3>${l.title}</h3><p>${l.blurb}</p>${state === "up-next" ? '<span class="here">You are here</span>' : ""}</a>`;
+  };
+  const unit = (badge, color, title, sub, cards) =>
+    `<section class="unit"><div class="unit-head"><span class="unit-badge" style="background:${color}">${badge}</span><div><h2>${title}</h2><p>${sub}</p></div></div><div class="lessons">${cards}</div></section>`;
+
+  document.getElementById("units").innerHTML =
+    CFM.UNITS.map((u, i) => unit(u.id, COLORS[i], u.title, u.sub, CFM.LESSONS.filter((l) => l.unit === u.id).map(card).join(""))).join("") +
+    unit("+", "#d9a520", "Free Playground", "No rules. Build robot mazes and games.", '<a class="lesson-card" href="playground.html"><h3>Open the Playground</h3><p>Blocks or Python, robots or games. You choose.</p></a>');
+
+  if (done) {
+    const btn = document.getElementById("go-btn");
+    btn.href = upNext ? "lesson.html?id=" + upNext.id : "playground.html";
+    btn.textContent = upNext ? "Keep going" : "Playground";
+  }
+  document.getElementById("pbar").style.width = (done / CFM.LESSONS.length) * 100 + "%";
+  document.getElementById("ptext").textContent = done + " of " + CFM.LESSONS.length + " done";
+</script>
+</body>
+</html>
